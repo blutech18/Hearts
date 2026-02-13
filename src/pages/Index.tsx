@@ -1,13 +1,28 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import FloatingHero from "@/components/sections/FloatingHero";
+import OpenLetter from "@/components/sections/OpenLetter";
+import RedThread from "@/components/sections/RedThread";
+import HorizontalJourney from "@/components/sections/HorizontalJourney";
+import DraggableCanvas from "@/components/sections/DraggableCanvas";
+import WordsGallery from "@/components/sections/WordsGallery";
+import SecretEnvelopes from "@/components/sections/SecretEnvelopes";
+import Soundtrack from "@/components/sections/Soundtrack";
+import FutureAwaits from "@/components/sections/FutureAwaits";
+import GrandFinale from "@/components/sections/GrandFinale";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <main className="overflow-x-hidden">
+      <FloatingHero />
+      <OpenLetter />
+      <RedThread />
+      <HorizontalJourney />
+      <DraggableCanvas />
+      <WordsGallery />
+      <SecretEnvelopes />
+      <Soundtrack />
+      <FutureAwaits />
+      <GrandFinale />
+    </main>
   );
 };
 
