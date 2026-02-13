@@ -5,11 +5,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const dates = [
-  { title: "The Coffee Shop", caption: "Where it all began — two lattes and a thousand butterflies.", gradient: "from-pink-200 to-rose-300" },
-  { title: "Sunset Walk", caption: "Golden light and your hand in mine. Time stood still.", gradient: "from-orange-200 to-pink-300" },
-  { title: "Cooking Together", caption: "Flour everywhere, laughter in the air, love in every bite.", gradient: "from-rose-200 to-red-300" },
-  { title: "Stargazing Night", caption: "A blanket, the stars, and the feeling that we're infinite.", gradient: "from-indigo-200 to-pink-300" },
-  { title: "Dancing in Rain", caption: "No umbrella, no plan — just us and pure joy.", gradient: "from-sky-200 to-rose-300" },
+  { title: "First Meet", caption: "Where it all began.", image: "/2.JPG", gradient: "from-pink-200 to-rose-300" },
+  { title: "Coffee Date", caption: "Simple moments, great conversations.", image: "/5.jpeg", gradient: "from-orange-200 to-pink-300" },
+  { title: "Church", caption: "Faith and love growing together.", image: "/1.jpeg", gradient: "from-rose-200 to-red-300" },
+  { title: "Living", caption: "Everyday life with you is a blessing.", image: "/4.jpeg", gradient: "from-indigo-200 to-pink-300" },
+  { title: "Dinner Dates", caption: "Good food and even better company.", image: "/3.jpeg", gradient: "from-sky-200 to-rose-300" },
 ];
 
 const HorizontalJourney = () => {
@@ -56,10 +56,18 @@ const HorizontalJourney = () => {
             key={i}
             className="flex-shrink-0 w-[80vw] sm:w-[50vw] md:w-[35vw] h-[70vh] rounded-3xl overflow-hidden shadow-2xl relative group"
           >
-            <div className={`absolute inset-0 bg-gradient-to-br ${d.gradient}`} />
-            <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8 bg-gradient-to-t from-black/30 to-transparent">
-              <h3 className="font-serif text-2xl sm:text-3xl text-white font-semibold">{d.title}</h3>
-              <p className="text-white/80 text-sm sm:text-base mt-2 font-sans-body">{d.caption}</p>
+            <div className={`absolute inset-0 bg-gradient-to-br ${d.gradient} opacity-90`} />
+            {d.image && (
+              <div 
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" 
+                style={{ backgroundImage: `url(${d.image})` }} 
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
+            
+            <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
+              <h3 className="font-serif text-2xl sm:text-3xl text-white font-semibold drop-shadow-md">{d.title}</h3>
+              <p className="text-white/90 text-sm sm:text-base mt-2 font-sans-body drop-shadow-sm">{d.caption}</p>
             </div>
           </div>
         ))}

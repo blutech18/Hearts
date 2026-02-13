@@ -2,12 +2,12 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 
 const reasons = [
-  "Your laugh makes everything better",
-  "You always know what to say",
-  "Your kindness inspires me daily",
-  "You make the ordinary magical",
-  "Your hugs feel like home",
-  "You believe in me, always",
+  "I love you my Pretty palablab",
+  "Ikaw ra kasabot sako :(",
+  "Bisan mag away ta, sge ko hunahuna unta wala ta nag away :(",
+  "I love your thighs",
+  "You ass is hot",
+  "You always makes me H*rny",
 ];
 
 const SecretEnvelopes = () => {
@@ -47,7 +47,7 @@ const SecretEnvelopes = () => {
       <h2 className="font-serif text-4xl sm:text-5xl text-center text-valentine-deep mb-4">Secret Love Notes</h2>
       <p className="text-center text-muted-foreground font-sans-body mb-16">Click to open each envelope ♡</p>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto">
         {reasons.map((reason, i) => (
           <div
             key={i}

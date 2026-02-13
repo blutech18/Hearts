@@ -5,11 +5,11 @@ import { Draggable } from "gsap/Draggable";
 gsap.registerPlugin(Draggable);
 
 const photos = [
-  { caption: "Our first selfie together 📸", rotation: -5, gradient: "from-pink-100 to-rose-200" },
-  { caption: "That spontaneous road trip 🚗", rotation: 3, gradient: "from-amber-100 to-pink-200" },
-  { caption: "Cooking disaster (but fun!) 🍳", rotation: -8, gradient: "from-rose-100 to-pink-200" },
-  { caption: "Beach day memories 🏖️", rotation: 6, gradient: "from-sky-100 to-rose-200" },
-  { caption: "You fell asleep on my shoulder 💤", rotation: -3, gradient: "from-violet-100 to-pink-200" },
+  { caption: "Beach memories 🏖️", rotation: -5, gradient: "from-pink-100 to-rose-200", image: "/7.jpg" },
+  { caption: "Barber shop picture with me �", rotation: 3, gradient: "from-amber-100 to-pink-200", image: "/6.jpg" },
+  { caption: "La Alon Coffee ☕", rotation: -8, gradient: "from-rose-100 to-pink-200", image: "/8.jpg" },
+  { caption: "School picture �", rotation: 6, gradient: "from-sky-100 to-rose-200", image: "/9.jpg" },
+  { caption: "Mirror shot �", rotation: -3, gradient: "from-violet-100 to-pink-200", image: "/10.jpg" },
 ];
 
 const DraggableCanvas = () => {
@@ -63,7 +63,17 @@ const DraggableCanvas = () => {
               zIndex: i + 1,
             }}
           >
-            <div className={`w-full h-32 sm:h-40 rounded bg-gradient-to-br ${photo.gradient}`} />
+            <div className={`w-full h-32 sm:h-40 rounded overflow-hidden relative`}>
+              {/* Gradient background fallback */}
+              <div className={`absolute inset-0 bg-gradient-to-br ${photo.gradient}`} />
+              {/* Image */}
+              {photo.image && (
+                <div 
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{ backgroundImage: `url(${photo.image})` }}
+                />
+              )}
+            </div>
             <p className="text-xs sm:text-sm text-foreground/70 mt-2 font-sans-body text-center">{photo.caption}</p>
           </div>
         ))}

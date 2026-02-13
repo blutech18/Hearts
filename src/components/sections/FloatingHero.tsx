@@ -99,7 +99,7 @@ const FloatingHero = () => {
       <div className="relative z-10 text-center px-6">
         <h1
           ref={titleRef}
-          className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-valentine-deep leading-tight opacity-0"
+          className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-valentine-deep leading-tight opacity-0"
         >
           Happy Valentine's
           <br />

@@ -5,12 +5,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const milestones = [
-  { title: "First Glance", desc: "The moment our eyes met across the room and everything stopped.", date: "Day 1" },
-  { title: "First Date", desc: "Coffee turned into hours of talking, laughing, and not wanting it to end.", date: "Week 2" },
-  { title: "First 'I Love You'", desc: "Three words that changed everything. My heart still skips.", date: "Month 3" },
-  { title: "First Trip Together", desc: "Exploring the world with you by my side — pure magic.", date: "Month 6" },
-  { title: "Our Song", desc: "That melody that will forever belong to just us.", date: "Month 9" },
-  { title: "Today", desc: "Still falling deeper in love with you every single day.", date: "Now" },
+  { title: "Day 1", desc: "Wa ta kabalo pero familiar ratas matag usa ato.", date: "Day 1" },
+  { title: "Week 2", desc: "Bawal pero sge nata uban haha.", date: "Week 2" },
+  { title: "Month 3", desc: "Diri na medjo ga lisod kay ga ilhanay nas batasan pero glad kay nakaya nato matag usa.", date: "Month 3" },
+  { title: "Month 6", desc: "Acceptance, forgivness, og uban pa.", date: "Month 6" },
+  { title: "Month 9", desc: "Pinaka lisod sa tanan, hapit pa mag bulag.", date: "Month 9" },
+  { title: "Today", desc: "Still galisod pero gakayanon na og taas og luag2 na ang pag sabot sa matag usa.", date: "Today" },
 ];
 
 const RedThread = () => {
@@ -68,7 +68,7 @@ const RedThread = () => {
       <div className="relative max-w-2xl mx-auto">
         {/* SVG Thread */}
         <svg
-          className="absolute left-6 sm:left-8 top-0 w-1 h-full"
+          className="absolute left-6 sm:left-8 top-0 w-1 h-full -translate-x-1/2"
           viewBox="0 0 2 1000"
           preserveAspectRatio="none"
           style={{ height: "100%" }}
@@ -92,9 +92,6 @@ const RedThread = () => {
 
               {/* Content */}
               <div className="glass rounded-2xl p-5 sm:p-6 flex-1 border border-valentine-glow/20">
-                <span className="text-xs uppercase tracking-widest text-valentine-rose font-sans-body font-semibold">
-                  {m.date}
-                </span>
                 <h3 className="font-serif text-xl sm:text-2xl text-valentine-deep mt-1">{m.title}</h3>
                 <p className="text-muted-foreground text-sm sm:text-base mt-2 font-sans-body">{m.desc}</p>
               </div>

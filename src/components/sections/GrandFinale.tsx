@@ -8,32 +8,52 @@ const GrandFinale = () => {
   const handleYes = () => {
     setAnswered(true);
 
-    // Confetti explosion
+    // Optimized confetti explosion
     const container = sectionRef.current;
     if (!container) return;
 
-    for (let i = 0; i < 150; i++) {
+    // Reduce particle count significantly (150 -> 50) for better performance
+    const particleCount = 50; 
+    
+    // Batch DOM updates using a fragment
+    const fragment = document.createDocumentFragment();
+    const hearts: HTMLSpanElement[] = [];
+
+    for (let i = 0; i < particleCount; i++) {
       const heart = document.createElement("span");
       heart.textContent = ["♥", "❤", "💕", "💗", "♡"][Math.floor(Math.random() * 5)];
       heart.style.position = "fixed";
       heart.style.left = "50%";
       heart.style.top = "50%";
+      // Use will-change to hint browser about optimizations
+      heart.style.willChange = "transform, opacity"; 
       heart.style.fontSize = `${12 + Math.random() * 24}px`;
       heart.style.pointerEvents = "none";
       heart.style.zIndex = "9999";
-      document.body.appendChild(heart);
-
-      gsap.to(heart, {
-        x: (Math.random() - 0.5) * window.innerWidth * 1.5,
-        y: (Math.random() - 0.5) * window.innerHeight * 1.5,
-        rotation: Math.random() * 720 - 360,
-        opacity: 0,
-        scale: Math.random() * 2 + 0.5,
-        duration: 2 + Math.random() * 2,
-        ease: "power2.out",
-        onComplete: () => heart.remove(),
-      });
+      fragment.appendChild(heart);
+      hearts.push(heart);
     }
+    
+    document.body.appendChild(fragment);
+
+    // Use GSAP context for better cleanup and efficient batching
+    const ctx = gsap.context(() => {
+        hearts.forEach((heart) => {
+            gsap.to(heart, {
+                x: (Math.random() - 0.5) * window.innerWidth * 1.2, // Slightly reduced spread
+                y: (Math.random() - 0.5) * window.innerHeight * 1.2,
+                rotation: Math.random() * 360, // Reduced rotation range
+                opacity: 0,
+                scale: Math.random() * 1.5 + 0.5,
+                duration: 1.5 + Math.random() * 1.5, // Slightly faster
+                ease: "power2.out",
+                onComplete: () => heart.remove(),
+            });
+        });
+    });
+    
+    // Cleanup context after animation (approx max duration)
+    setTimeout(() => ctx.revert(), 4000);
   };
 
   return (
@@ -52,7 +72,7 @@ const GrandFinale = () => {
             </h2>
             <button
               onClick={handleYes}
-              className="px-12 py-5 text-xl sm:text-2xl font-serif font-bold text-white bg-valentine-rose rounded-full valentine-glow hover:scale-105 transition-transform duration-300 shadow-2xl"
+              className="px-8 py-4 sm:px-12 sm:py-5 text-lg sm:text-2xl font-serif font-bold text-white bg-valentine-rose rounded-full valentine-glow hover:scale-105 transition-transform duration-300 shadow-2xl"
             >
               Yes! ♡
             </button>
