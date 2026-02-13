@@ -18,22 +18,34 @@ const HorizontalJourney = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const track = trackRef.current;
-      if (!track) return;
+      ScrollTrigger.matchMedia({
+        // Desktop only - Use GSAP ScrollTrigger for pinning and horizontal scroll
+        "(min-width: 768px)": function() {
+          const track = trackRef.current;
+          if (!track) return;
 
-      const totalScroll = track.scrollWidth - window.innerWidth;
+          const totalScroll = track.scrollWidth - window.innerWidth;
 
-      gsap.to(track, {
-        x: -totalScroll,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: () => `+=${totalScroll}`,
-          pin: true,
-          scrub: 1,
-          anticipatePin: 1,
+          gsap.to(track, {
+            x: -totalScroll,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: () => `+=${totalScroll}`,
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          });
         },
+        // Mobile - Ensure no transform is applied so native scroll works
+        "(max-width: 767px)": function() {
+          if (trackRef.current) {
+            gsap.set(trackRef.current, { x: 0 });
+          }
+        }
       });
     }, sectionRef);
 
@@ -42,19 +54,25 @@ const HorizontalJourney = () => {
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden bg-background">
-      <div ref={trackRef} className="flex items-center h-screen gap-8 px-8 will-change-transform">
+      <div 
+        ref={trackRef} 
+        className="flex items-center h-[100dvh] md:h-screen gap-4 sm:gap-8 px-4 sm:px-8 will-change-transform overflow-x-auto md:overflow-hidden snap-x snap-mandatory"
+      >
         {/* Intro card */}
-        <div className="flex-shrink-0 w-[80vw] sm:w-[50vw] md:w-[40vw] flex items-center justify-center">
+        <div className="flex-shrink-0 w-[85vw] sm:w-[50vw] md:w-[40vw] flex items-center justify-center snap-center">
           <div className="text-center">
-            <h2 className="font-serif text-4xl sm:text-5xl text-valentine-deep">Our Journey</h2>
-            <p className="text-muted-foreground mt-4 font-sans-body">Scroll to walk through our memories →</p>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-valentine-deep">Our Journey</h2>
+            <p className="text-muted-foreground mt-4 font-sans-body text-sm sm:text-base">
+              <span className="hidden md:inline">Scroll to walk through our memories →</span>
+              <span className="md:hidden">Swipe to walk through our memories →</span>
+            </p>
           </div>
         </div>
 
         {dates.map((d, i) => (
           <div
             key={i}
-            className="flex-shrink-0 w-[80vw] sm:w-[50vw] md:w-[35vw] h-[70vh] rounded-3xl overflow-hidden shadow-2xl relative group"
+            className="flex-shrink-0 w-[85vw] sm:w-[50vw] md:w-[35vw] h-[60vh] sm:h-[70vh] rounded-3xl overflow-hidden shadow-2xl relative group snap-center"
           >
             <div className={`absolute inset-0 bg-gradient-to-br ${d.gradient} opacity-90`} />
             {d.image && (
@@ -66,14 +84,14 @@ const HorizontalJourney = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
             
             <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
-              <h3 className="font-serif text-2xl sm:text-3xl text-white font-semibold drop-shadow-md">{d.title}</h3>
+              <h3 className="font-serif text-xl sm:text-2xl md:text-3xl text-white font-semibold drop-shadow-md">{d.title}</h3>
               <p className="text-white/90 text-sm sm:text-base mt-2 font-sans-body drop-shadow-sm">{d.caption}</p>
             </div>
           </div>
         ))}
 
         {/* End spacer */}
-        <div className="flex-shrink-0 w-[20vw]" />
+        <div className="flex-shrink-0 w-[5vw] md:w-[20vw] snap-center" />
       </div>
     </section>
   );
